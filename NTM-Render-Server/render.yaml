@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ntm-mesh-control-plane
+    runtime: python
+        buildCommand: pip install -r requirements.txt && pip install ./vendor/NTM-Library
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: NTM_ENVIRONMENT
+        value: production
+      - key: NTM_ADMIN_TOKEN
+        generateValue: true
+      - key: NTM_MASTER_KEY_FILE
+        value: ./data/ntm.master.key
+      - key: NTM_DATABASE_PATH
+        value: ./data/ntm_mesh.db
+      - key: NTM_TRUSTED_HOSTS
+        value: '*.onrender.com'
+      - key: NTM_DOCS_ENABLED
+        value: false

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ntm-mesh"
+version = "0.6.0"
+description = "NTM Mesh programmable private network protocol and client library"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3", "cryptography>=43"]
+
+[project.optional-dependencies]
+hf = ["huggingface_hub>=0.24"]
+cloud = ["huggingface_hub>=0.24"]
+server = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1"]
+dev = ["pytest>=8,<9", "build>=1,<2", "pybind11>=2.12,<3"]
+
+[project.scripts]
+ntm-mesh = "ntm_mesh.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

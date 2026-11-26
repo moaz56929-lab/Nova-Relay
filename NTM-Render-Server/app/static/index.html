@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+<title>NTM Mesh — Network Operations</title><link rel="stylesheet" href="/static/styles.css">
+</head><body>
+<div id="login" class="login"><form id="loginForm" autocomplete="off"><div class="login-mark">NTM<span> / MESH</span></div><h1>مركز عمليات الشبكة</h1><p>إدارة العقد والاتصالات الخاصة</p><input id="tokenInput" type="password" placeholder="Admin Token" autocomplete="off" required><button class="btn primary" type="submit">دخول إلى المنصة</button><small id="loginMsg"></small><small class="dim">التوكن يظل في ذاكرة الصفحة ولا يُحفظ محليًا.</small></form></div>
+<div id="app" class="app hidden"><aside class="side"><div class="brand"><div class="brand-icon">N</div><div><b>NTM Mesh</b><small>Network Operations</small></div></div><div class="side-label">WORKSPACE</div><nav id="nav"></nav><div class="side-foot"><div id="wsState" class="pill off">غير متصل لحظيًا</div><button id="logout" class="btn ghost small">تسجيل خروج</button><div class="side-note">Control Plane · Peer Network</div></div></aside><main><header class="top"><div class="title-wrap"><div class="eyebrow">PRIVATE NETWORK CONTROL</div><h2 id="pageTitle"></h2></div><div class="top-stats" id="topStats"></div></header><div id="toast" class="toast hidden"></div><section id="view"></section></main></div>
+<script src="/static/app.js"></script></body></html>

@@ -1,0 +1,27 @@
+# Build context is the release root:  docker compose -f NTM-Mesh-Server/docker-compose.yml up --build
+services:
+  ntm-mesh:
+    build:
+      context: ..
+      dockerfile: NTM-Mesh-Server/Dockerfile
+    container_name: ntm-mesh
+    restart: unless-stopped
+    env_file: .env
+    # Loopback by default. To serve remote nodes put HTTPS in front (reverse proxy / tunnel) and publish only that.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ntm_data:/srv/ntm/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    # Egress is required for Hugging Face storage (outbound HTTPS to huggingface.co).
+volumes:
+  ntm_data:
